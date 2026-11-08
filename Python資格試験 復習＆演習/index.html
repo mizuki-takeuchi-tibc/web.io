@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python資格試験 復習＆演習</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Python資格試験 復習＆演習</h1>
+      <p>復習ポイントを確認して、演習問題で理解度をチェックしよう</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>学習モード</h2>
+
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="review">復習</button>
+        <button class="mode-btn" data-mode="quiz">演習問題</button>
+        <button class="mode-btn" data-mode="mistakes">間違い復習</button>
+      </div>
+    </section>
+
+    <section id="reviewSection" class="card">
+      <h2>復習ポイント</h2>
+
+      <div class="filter-area">
+        <label for="reviewCategory">分野を選択：</label>
+<select id="reviewCategory">
+  <option value="all">すべて</option>
+  <option value="basic">基本文法・型</option>
+  <option value="control">条件分岐・繰り返し</option>
+  <option value="function">関数</option>
+  <option value="data">データ構造</option>
+  <option value="exception">例外処理</option>
+  <option value="module">モジュール</option>
+  <option value="file">ファイル操作</option>
+  <option value="class">クラス</option>
+<option value="module">モジュール</option>
+<option value="file">ファイル操作</option>
+
+</select>
+
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <section id="quizSection" class="card hidden">
+      <div class="quiz-header">
+        <div>
+          <h2>演習問題</h2>
+          <p id="quizProgress">1 / 1</p>
+        </div>
+
+        <div class="quiz-controls">
+          <label for="quizCategory">分野：</label>
+          <select id="quizCategory">
+            <option value="all">すべて</option>
+            <option value="basic">基本文法・型</option>
+            <option value="control">条件分岐・繰り返し</option>
+            <option value="function">関数</option>
+            <option value="data">データ構造</option>
+            <option value="exception">例外処理</option>
+            <option value="class">クラス</option>
+          </select>
+          <button id="startQuizBtn">出題開始</button>
+        </div>
+      </div>
+
+      <div id="quizBox" class="quiz-box">
+        <p class="notice">分野を選んで「出題開始」を押してください。</p>
+      </div>
+    </section>
+
+    <section id="mistakesSection" class="card hidden">
+      <h2>間違い復習</h2>
+      <p>間違えた問題がここに保存されます。</p>
+
+      <div class="mistake-actions">
+        <button id="clearMistakesBtn" class="danger-btn">間違い履歴を削除</button>
+      </div>
+
+      <div id="mistakesList" class="mistakes-list"></div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <h2>結果</h2>
+      <p id="scoreText"></p>
+      <p id="scoreMessage"></p>
+      <button id="retryBtn">もう一度解く</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
